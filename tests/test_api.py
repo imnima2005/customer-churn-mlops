@@ -72,3 +72,20 @@ def test_invalid_customer_input_returns_422():
         )
 
     assert response.status_code == 422
+
+def test_monitoring_summary_endpoint():
+    """Monitoring summary endpoint should return valid metrics."""
+
+    with TestClient(app) as client:
+        response = client.get("/monitoring/summary")
+
+    assert response.status_code == 200
+
+    result = response.json()
+
+    assert result["window_hours"] == 24
+    assert isinstance(result["total_predictions"], int)
+    assert isinstance(result["predicted_churn_count"], int)
+    assert 0.0 <= result["predicted_churn_rate"] <= 1.0
+    assert 0.0 <= result["average_churn_probability"] <= 1.0
+    assert result["average_response_time_ms"] >= 0.0
