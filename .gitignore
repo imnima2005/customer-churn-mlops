@@ -25,15 +25,15 @@ env/
 .DS_Store
 Thumbs.db
 
-# Data files - do not commit raw/large/private data
-data/raw/*
-data/processed/*
-data/external/*
+# # Data files - do not commit raw/large/private data
+# data/raw/*
+# data/processed/*
+# data/external/*
 
-# Keep folder structure in Git
-!data/raw/.gitkeep
-!data/processed/.gitkeep
-!data/external/.gitkeep
+# # Keep folder structure in Git
+# !data/raw/.gitkeep
+# !data/processed/.gitkeep
+# !data/external/.gitkeep
 
 # Trained models
 # models/*
